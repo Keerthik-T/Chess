@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0b0e14">
   <meta name="description" content="Serverless peer-to-peer WebRTC & offline multiplayer chess inspired by Lady Furina.">
-  <meta property="og:title" content="Furina Chess — Opéra Épiclesse">
-  <meta property="og:description" content="Challenge a friend directly via WebRTC link-sharing, Pass & Play, or Dual Window — no backend required.">
+  <meta property="og:title" content="Furina Chess â€” OpÃ©ra Ã‰piclesse">
+  <meta property="og:description" content="Challenge a friend directly via WebRTC link-sharing, Pass & Play, or Dual Window â€” no backend required.">
   <meta property="og:type" content="website">
-  <title>Furina Chess — Opéra Épiclesse</title>
+  <title>Furina Chess â€” OpÃ©ra Ã‰piclesse</title>
   <link rel="manifest" href="manifest.json">
   
   <!-- Favicon -->
@@ -75,7 +75,7 @@
           <i class="fa-solid fa-water"></i>
         </span>
         <span class="font-opera text-sm font-bold tracking-wider text-slate-100 group-hover:text-hydro-400 transition">
-          OPÉRA ÉPICLESSE
+          OPÃ‰RA Ã‰PICLESSE
         </span>
       </a>
 
@@ -412,10 +412,10 @@
 
         <!-- Quick Emotes -->
         <div class="flex items-center gap-1 overflow-x-auto pb-1.5 custom-scrollbar text-[11px] shrink-0">
-          <button class="chat-emote-btn" data-text="Bravo! 🎭">Bravo!</button>
-          <button class="chat-emote-btn" data-text="Order in the Court! ⚖️">Order!</button>
-          <button class="chat-emote-btn" data-text="Curious move... 👑">Curious...</button>
-          <button class="chat-emote-btn" data-text="Encore! 💧">Encore!</button>
+          <button class="chat-emote-btn" data-text="Bravo! ðŸŽ­">Bravo!</button>
+          <button class="chat-emote-btn" data-text="Order in the Court! âš–ï¸">Order!</button>
+          <button class="chat-emote-btn" data-text="Curious move... ðŸ‘‘">Curious...</button>
+          <button class="chat-emote-btn" data-text="Encore! ðŸ’§">Encore!</button>
         </div>
 
         <!-- Chat Input -->
@@ -440,7 +440,7 @@
           </button>
         </div>
 
-        <!-- SECTION 1: 🎨 BOARD THEME -->
+        <!-- SECTION 1: ðŸŽ¨ BOARD THEME -->
         <div class="space-y-2">
           <div class="flex items-center justify-between">
             <label class="text-[11px] font-semibold text-slate-300">Board Theme</label>
@@ -485,7 +485,7 @@
           </div>
         </div>
 
-        <!-- SECTION 2: ♟️ PIECE ANIMATION SPEED -->
+        <!-- SECTION 2: â™Ÿï¸ PIECE ANIMATION SPEED -->
         <div class="space-y-1.5 pt-2 border-t border-white/[0.06]">
           <label class="text-[11px] font-semibold text-slate-300 block">Piece Animation Speed</label>
           <div class="grid grid-cols-3 gap-1">
@@ -495,7 +495,7 @@
           </div>
         </div>
 
-        <!-- SECTION 3: 👁️ VISUAL DISPLAY TOGGLES -->
+        <!-- SECTION 3: ðŸ‘ï¸ VISUAL DISPLAY TOGGLES -->
         <div class="space-y-2.5 pt-2 border-t border-white/[0.06]">
           <div class="flex items-center justify-between">
             <div>
@@ -520,7 +520,7 @@
           </div>
         </div>
 
-        <!-- SECTION 4: 🔊 MOVE SOUNDS -->
+        <!-- SECTION 4: ðŸ”Š MOVE SOUNDS -->
         <div class="space-y-2 pt-2 border-t border-white/[0.06]">
           <div class="flex items-center justify-between">
             <label class="text-[11px] font-semibold text-slate-300">Move Sound Style</label>
@@ -547,7 +547,7 @@
           </div>
         </div>
 
-        <!-- SECTION 5: 🎵 FONTAINE WALTZ BACKGROUND MUSIC -->
+        <!-- SECTION 5: ðŸŽµ FONTAINE WALTZ BACKGROUND MUSIC -->
         <div class="space-y-2 pt-2 border-t border-white/[0.06]">
           <div class="flex items-center justify-between">
             <div>
@@ -574,7 +574,7 @@
           </div>
         </div>
 
-        <!-- SECTION 6: 🌐 PEERJS IDENTITY & OPTIONAL TURN -->
+        <!-- SECTION 6: ðŸŒ PEERJS IDENTITY & OPTIONAL TURN -->
         <div class="space-y-2 pt-2 border-t border-white/[0.06] pb-2">
           <div class="space-y-1">
             <label class="text-[11px] font-semibold text-slate-300 block">Your PeerJS Identity</label>
@@ -679,6 +679,19 @@
       <div class="flex items-center justify-center gap-2 mt-4">
         <button id="acceptTakebackBtn" class="flex-1 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition">Allow</button>
         <button id="declineTakebackBtn" class="flex-1 py-1.5 rounded-lg bg-surface-800 hover:bg-rose-950 text-slate-300 hover:text-rose-300 text-xs transition">Decline</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Clean Action Confirmation Modal (Non-blocking Draw / Rematch / Resign Prompts) -->
+  <div id="actionModal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-surface-900 border border-white/10 max-w-xs w-full p-5 rounded-xl shadow-2xl text-center animate-scale-up">
+      <i id="actionModalIcon" class="fa-solid fa-handshake text-2xl text-hydro-400 mb-2"></i>
+      <h3 id="actionModalTitle" class="font-bold text-sm text-slate-100">Draw Offered</h3>
+      <p id="actionModalText" class="text-xs text-slate-300 my-3">Opponent offers a draw. Accept?</p>
+      <div class="flex items-center justify-center gap-2 mt-4">
+        <button id="actionModalAcceptBtn" class="flex-1 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition">Accept</button>
+        <button id="actionModalDeclineBtn" class="flex-1 py-1.5 rounded-lg bg-surface-800 hover:bg-rose-950 text-slate-300 hover:text-rose-300 text-xs transition">Decline</button>
       </div>
     </div>
   </div>
