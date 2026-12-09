@@ -28,7 +28,7 @@ body {
    ========================================================================== */
 
 #chessBoard {
-  touch-action: manipulation;
+  touch-action: none;
   user-select: none;
   -webkit-user-select: none;
 }
@@ -482,4 +482,22 @@ input:checked + .switch-slider:before {
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 8px 8px 8px 2px;
+}
+
+/* Interactive Move History Cells */
+.move-cell-btn {
+  cursor: pointer;
+  padding: 1px 4px;
+  border-radius: 4px;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.move-cell-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.move-cell-btn.active-ply {
+  background: rgba(0, 210, 255, 0.2);
+  color: #38bdf8;
+  font-weight: 700;
 }

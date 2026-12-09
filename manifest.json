@@ -1,0 +1,19 @@
+{
+  "name": "Furina Chess — Opéra Épiclesse",
+  "short_name": "Furina Chess",
+  "description": "Serverless P2P WebRTC & Offline Multiplayer Chess inspired by Lady Furina.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0b0e14",
+  "theme_color": "#0b0e14",
+  "icons": [
+    {
+      "src": "./assets/pieces/wQ.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

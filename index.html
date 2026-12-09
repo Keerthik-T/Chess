@@ -3,10 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0e14">
+  <meta name="description" content="Serverless peer-to-peer WebRTC & offline multiplayer chess inspired by Lady Furina.">
+  <meta property="og:title" content="Furina Chess — Opéra Épiclesse">
+  <meta property="og:description" content="Challenge a friend directly via WebRTC link-sharing, Pass & Play, or Dual Window — no backend required.">
+  <meta property="og:type" content="website">
   <title>Furina Chess — Opéra Épiclesse</title>
+  <link rel="manifest" href="manifest.json">
   
   <!-- Favicon -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💧</text></svg>">
+  <link rel="icon" href="assets/pieces/wQ.svg" type="image/svg+xml">
 
   <!-- Fonts: Inter / Plus Jakarta Sans for ultra-clean UI & Cinzel for subtle Furina branding -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -339,8 +345,17 @@
           </div>
 
           <!-- 4. Multi-Tab Panel -->
-          <div id="panel-offline_tab" class="hidden space-y-2 text-xs">
-            <p class="text-[11px] text-slate-400 leading-snug">Open this page in a second window on the same device. Dual windows sync without internet!</p>
+          <div id="panel-offline_tab" class="hidden space-y-2.5 text-xs">
+            <p class="text-[11px] text-slate-400 leading-snug">Play across two browser windows on the same device offline via BroadcastChannel.</p>
+            <div class="space-y-1">
+              <label class="text-[10px] font-semibold text-slate-400 block">Room Channel Code</label>
+              <div class="flex items-center gap-1.5">
+                <input id="dualChannelInput" type="text" placeholder="e.g. fontaine-1" class="w-full bg-surface-950 border border-white/10 rounded-lg px-2.5 py-1.5 text-xs text-slate-200 font-mono focus:outline-none focus:border-emerald-400">
+                <button id="openDualWindowBtn" class="shrink-0 px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px] transition" title="Open 2nd Window automatically">
+                  + Window
+                </button>
+              </div>
+            </div>
             <div class="grid grid-cols-2 gap-1.5">
               <button id="startBroadcastWhiteBtn" class="py-2 rounded-lg bg-surface-800 hover:bg-surface-700 font-bold text-xs text-slate-200">
                 Play White (Win 1)
@@ -374,6 +389,9 @@
           <span class="w-8">#</span>
           <span class="flex-1">White</span>
           <span class="flex-1">Black</span>
+          <button id="liveBoardBtn" class="hidden px-2 py-0.5 rounded bg-hydro-500/20 text-hydro-300 hover:bg-hydro-500/30 text-[10px] font-bold normal-case transition">
+            Live
+          </button>
         </div>
         
         <div id="moveLogContainer" class="flex-1 overflow-y-auto font-mono text-xs space-y-0.5 custom-scrollbar p-1">
@@ -556,14 +574,27 @@
           </div>
         </div>
 
-        <!-- SECTION 6: 🌐 PEERJS IDENTITY -->
-        <div class="space-y-1.5 pt-2 border-t border-white/[0.06] pb-2">
-          <label class="text-[11px] font-semibold text-slate-300 block">Your PeerJS Identity</label>
-          <div class="flex items-center gap-1.5">
-            <input id="settingsPeerIdInput" type="text" readonly value="Not connected" class="w-full bg-surface-950 border border-white/10 rounded px-2 py-1 text-[11px] font-mono text-slate-400 select-all">
-            <button id="settingsCopyPeerIdBtn" class="px-2 py-1 rounded bg-surface-800 hover:bg-surface-700 text-slate-300 text-[11px] shrink-0 transition" title="Copy Peer ID">
-              <i class="fa-solid fa-copy"></i>
-            </button>
+        <!-- SECTION 6: 🌐 PEERJS IDENTITY & OPTIONAL TURN -->
+        <div class="space-y-2 pt-2 border-t border-white/[0.06] pb-2">
+          <div class="space-y-1">
+            <label class="text-[11px] font-semibold text-slate-300 block">Your PeerJS Identity</label>
+            <div class="flex items-center gap-1.5">
+              <input id="settingsPeerIdInput" type="text" readonly value="Not connected" class="w-full bg-surface-950 border border-white/10 rounded px-2 py-1 text-[11px] font-mono text-slate-400 select-all">
+              <button id="settingsCopyPeerIdBtn" class="px-2 py-1 rounded bg-surface-800 hover:bg-surface-700 text-slate-300 text-[11px] shrink-0 transition" title="Copy Peer ID">
+                <i class="fa-solid fa-copy"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <label class="text-[11px] font-semibold text-slate-300 block">Custom TURN Key (Optional)</label>
+            <p class="text-[10px] text-slate-500 leading-snug">Free Metered.ca API key for strict mobile/firewall NAT relays.</p>
+            <div class="flex items-center gap-1.5">
+              <input id="meteredApiKeyInput" type="password" placeholder="Metered TURN API key..." class="w-full bg-surface-950 border border-white/10 rounded px-2 py-1 text-[11px] font-mono text-slate-200 focus:outline-none focus:border-hydro-400">
+              <button id="saveTurnKeyBtn" class="px-2.5 py-1 rounded bg-hydro-500/20 hover:bg-hydro-500/30 text-hydro-300 text-[11px] font-bold shrink-0 transition">
+                Save
+              </button>
+            </div>
           </div>
         </div>
 
@@ -600,6 +631,12 @@
           <i class="fa-solid fa-copy"></i>
           <span class="text-[10px] hidden sm:inline">FEN</span>
         </button>
+
+        <!-- Copy PGN -->
+        <button id="pgnCopyBtn" class="action-icon-btn" title="Copy PGN">
+          <i class="fa-solid fa-file-lines"></i>
+          <span class="text-[10px] hidden sm:inline">PGN</span>
+        </button>
       </div>
 
     </aside>
@@ -614,19 +651,19 @@
 
       <div class="grid grid-cols-4 gap-2">
         <button class="promotion-piece-btn" data-piece="q" title="Queen">
-          <img id="promoImgQ" src="https://chessboardjs.com/img/chesspieces/wikipedia/wQ.png" alt="Queen" class="w-10 h-10 mx-auto">
+          <img id="promoImgQ" src="assets/pieces/wQ.svg" alt="Queen" class="w-10 h-10 mx-auto">
           <span class="text-[10px] font-bold block mt-1 text-hydro-400">Queen</span>
         </button>
         <button class="promotion-piece-btn" data-piece="r" title="Rook">
-          <img id="promoImgR" src="https://chessboardjs.com/img/chesspieces/wikipedia/wR.png" alt="Rook" class="w-10 h-10 mx-auto">
+          <img id="promoImgR" src="assets/pieces/wR.svg" alt="Rook" class="w-10 h-10 mx-auto">
           <span class="text-[10px] font-bold block mt-1 text-slate-300">Rook</span>
         </button>
         <button class="promotion-piece-btn" data-piece="b" title="Bishop">
-          <img id="promoImgB" src="https://chessboardjs.com/img/chesspieces/wikipedia/wB.png" alt="Bishop" class="w-10 h-10 mx-auto">
+          <img id="promoImgB" src="assets/pieces/wB.svg" alt="Bishop" class="w-10 h-10 mx-auto">
           <span class="text-[10px] font-bold block mt-1 text-slate-300">Bishop</span>
         </button>
         <button class="promotion-piece-btn" data-piece="n" title="Knight">
-          <img id="promoImgN" src="https://chessboardjs.com/img/chesspieces/wikipedia/wN.png" alt="Knight" class="w-10 h-10 mx-auto">
+          <img id="promoImgN" src="assets/pieces/wN.svg" alt="Knight" class="w-10 h-10 mx-auto">
           <span class="text-[10px] font-bold block mt-1 text-slate-300">Knight</span>
         </button>
       </div>
@@ -707,13 +744,14 @@
   <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-1.5 pointer-events-none"></div>
 
   <!-- External Library Dependencies via CDN -->
-  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/chessboard-js/1.0.0/chessboard-1.0.0.min.js"></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/chessboard-js/1.0.0/chessboard-1.0.0.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" crossorigin="anonymous"></script>
   <!-- PeerJS from Cloudflare CDNJS for ultra-fast, reliable global routing -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js" crossorigin="anonymous"></script>
 
-  <!-- Core Application Logic -->
-  <script src="app.js"></script>
+  <!-- Core Application Logic (Native ES Modules) -->
+  <script type="module" src="js/main.js"></script>
 </body>
 </html>
