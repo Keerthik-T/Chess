@@ -2,7 +2,7 @@
 // DIGITAL CHESS CLOCK & TIMER
 // ============================================================================
 
-import { FURINA_QUOTES, formatTime } from './config.js';
+import { STATUS_MESSAGES, formatTime } from './config.js';
 import { state } from './state.js';
 import { playSound } from './audio.js';
 import { triggerGameOverModal } from './ui.js';
@@ -100,12 +100,12 @@ export function handleTimeOut(flaggedColor) {
   if (state.currentMode === 'offline_local') {
     const winnerName = winnerColor === 'w' ? 'White' : 'Black';
     playSound('victory');
-    triggerGameOverModal(`Time Out! ${winnerName} Wins`, `${flaggedColor === 'w' ? 'White' : 'Black'} flagged.`, FURINA_QUOTES.timeOut[0], null);
+    triggerGameOverModal(`Time Out! ${winnerName} Wins`, `${flaggedColor === 'w' ? 'White' : 'Black'} flagged.`, STATUS_MESSAGES.timeOut[0], null);
   } else if (isWinner) {
     playSound('victory');
-    triggerGameOverModal('Victory on Time!', 'Opponent ran out of time!', FURINA_QUOTES.timeOut[0], true);
+    triggerGameOverModal('Victory on Time!', 'Opponent ran out of time!', STATUS_MESSAGES.timeOut[0], true);
   } else {
     playSound('defeat');
-    triggerGameOverModal('Defeat on Time', 'Your clock ran dry.', FURINA_QUOTES.timeOut[1], false);
+    triggerGameOverModal('Defeat on Time', 'Your clock ran dry.', STATUS_MESSAGES.timeOut[1], false);
   }
 }

@@ -2,7 +2,7 @@
 // MAIN APPLICATION ENTRY: CHESS ENGINE, MODES, CLICK-TO-MOVE & EVENTS
 // ============================================================================
 
-import { FURINA_QUOTES, extractPeerId, formatTime } from './config.js';
+import { STATUS_MESSAGES, extractPeerId, formatTime } from './config.js';
 import {
   state,
   cacheDom,
@@ -16,7 +16,7 @@ import { playSound, toggleBackgroundMusic } from './audio.js';
 import { resetClocks, startClock, stopClock, updateClockDisplay } from './clock.js';
 import {
   showToast,
-  setFurinaQuote,
+  setStatusMessage,
   showActionPrompt,
   closeActionPrompt,
   updateConnectionPill,
@@ -456,8 +456,8 @@ function checkGameStatus() {
     playSound('check');
     dom.floatingCheckBanner.classList.remove('hidden');
     dom.floatingCheckBanner.classList.add('flex');
-    dom.floatingCheckText.textContent = isMyTurn ? 'Check! King imperiled!' : 'Opponent in Check!';
-    setFurinaQuote('check');
+    dom.floatingCheckText.textContent = isMyTurn ? 'Check! King in danger.' : 'Opponent in Check!';
+    setStatusMessage('check');
   } else {
     dom.floatingCheckBanner.classList.add('hidden');
     dom.floatingCheckBanner.classList.remove('flex');
@@ -472,13 +472,13 @@ function checkGameStatus() {
 
     if (state.currentMode === 'offline_local') {
       playSound('victory');
-      triggerGameOverModal('Checkmate!', `${winnerColor === 'w' ? 'White' : 'Black'} wins!`, FURINA_QUOTES.checkmateWhite[0], null);
+      triggerGameOverModal('Checkmate!', `${winnerColor === 'w' ? 'White' : 'Black'} wins!`, STATUS_MESSAGES.checkmateWhite[0], null);
     } else if (isWinner) {
       playSound('victory');
-      triggerGameOverModal('Victory by Checkmate!', 'Triumph! You have defeated the opposing sovereign.', winnerColor === 'w' ? FURINA_QUOTES.checkmateWhite[0] : FURINA_QUOTES.checkmateBlack[0], true);
+      triggerGameOverModal('Victory by Checkmate!', 'Well played — you won the match.', winnerColor === 'w' ? STATUS_MESSAGES.checkmateWhite[0] : STATUS_MESSAGES.checkmateBlack[0], true);
     } else {
       playSound('defeat');
-      triggerGameOverModal('Defeat by Checkmate', 'The curtains fall upon your king.', winnerColor === 'w' ? FURINA_QUOTES.checkmateWhite[1] : FURINA_QUOTES.checkmateBlack[1], false);
+      triggerGameOverModal('Defeat by Checkmate', 'Your king has been checkmated.', winnerColor === 'w' ? STATUS_MESSAGES.checkmateWhite[1] : STATUS_MESSAGES.checkmateBlack[1], false);
     }
     return;
   }
@@ -488,7 +488,7 @@ function checkGameStatus() {
     stopClock();
     clearGameSession();
     playSound('defeat');
-    triggerGameOverModal('Stalemate (Draw)', 'No legal moves remain.', FURINA_QUOTES.draw[0], null);
+    triggerGameOverModal('Stalemate (Draw)', 'No legal moves remain.', STATUS_MESSAGES.draw[0], null);
     return;
   }
 
@@ -497,12 +497,12 @@ function checkGameStatus() {
     stopClock();
     clearGameSession();
     playSound('defeat');
-    triggerGameOverModal('Draw Declared', 'The game concludes in a draw.', FURINA_QUOTES.draw[0], null);
+    triggerGameOverModal('Draw Declared', 'The game concludes in a draw.', STATUS_MESSAGES.draw[0], null);
     return;
   }
 
   if (state.isConnected) {
-    setFurinaQuote(isMyTurn ? 'yourTurn' : 'opponentTurn');
+    setStatusMessage(isMyTurn ? 'yourTurn' : 'opponentTurn');
   }
 }
 
@@ -531,9 +531,9 @@ function executeRematch() {
 
   resetClocks();
   updateUI();
-  setFurinaQuote('gameStart');
+  setStatusMessage('gameStart');
   playSound('victory');
-  showToast('Rematch started! Curtains rise.', 'success');
+  showToast('Rematch started!', 'success');
 }
 
 // ============================================================================
@@ -641,7 +641,7 @@ function handleIncomingData(data) {
           state.isGameOver = true;
           stopClock();
           clearGameSession();
-          triggerGameOverModal('Draw Agreed', 'Both players agreed to a draw.', FURINA_QUOTES.draw[0], null);
+          triggerGameOverModal('Draw Agreed', 'Both players agreed to a draw.', STATUS_MESSAGES.draw[0], null);
         } else {
           showToast('Draw offer declined.', 'info');
         }
@@ -654,7 +654,7 @@ function handleIncomingData(data) {
         state.isGameOver = true;
         stopClock();
         clearGameSession();
-        triggerGameOverModal('Draw Agreed', 'Opponent accepted the draw.', FURINA_QUOTES.draw[0], null);
+        triggerGameOverModal('Draw Agreed', 'Opponent accepted the draw.', STATUS_MESSAGES.draw[0], null);
       } else {
         showToast('Draw offer declined.', 'warning');
       }
@@ -666,7 +666,7 @@ function handleIncomingData(data) {
       stopClock();
       clearGameSession();
       playSound('victory');
-      triggerGameOverModal('Victory by Resignation!', 'Opponent resigned.', FURINA_QUOTES.checkmateWhite[0], true);
+      triggerGameOverModal('Victory by Resignation!', 'Opponent resigned.', STATUS_MESSAGES.checkmateWhite[0], true);
       break;
     }
 
@@ -740,7 +740,7 @@ function startOfflinePassPlay(restoredSession = null) {
   }
 
   switchSidebarTab('tab-moves');
-  setFurinaQuote('gameStart');
+  setStatusMessage('gameStart');
   appendChatMessage('System', 'Local Pass & Play mode active.', 'system');
   updateUI();
   reapplyLastMoveHighlights();
@@ -760,7 +760,7 @@ function getOrCreateDualChannelId() {
     return urlChan;
   }
   if (!state.dualChannelId) {
-    state.dualChannelId = 'fontaine-' + Math.random().toString(36).substring(2, 7);
+    state.dualChannelId = 'room-' + Math.random().toString(36).substring(2, 7);
   }
   if (state.dom.dualChannelInput) state.dom.dualChannelInput.value = state.dualChannelId;
   return state.dualChannelId;
@@ -782,7 +782,7 @@ function initMultiTabOffline(role) {
   }
 
   const chanName = getOrCreateDualChannelId();
-  state.broadcastChan = new BroadcastChannel(`furina_chess_${chanName}`);
+  state.broadcastChan = new BroadcastChannel(`peerchess_${chanName}`);
   state.broadcastChan.onmessage = (e) => handleIncomingData(e.data);
 
   updateConnectionPill('connected', `Dual Window (${role === 'w' ? 'White' : 'Black'})`);
@@ -814,7 +814,7 @@ function initMultiTabOffline(role) {
   }
 
   playSound('victory');
-  setFurinaQuote('gameStart');
+  setStatusMessage('gameStart');
   showToast(`Dual window (${chanName}) started as ${role === 'w' ? 'White' : 'Black'}!`, 'success');
   appendChatMessage('System', `Dual-window channel "${chanName}" active.`, 'system');
   updateUI();
@@ -887,7 +887,7 @@ function handleSendChat(text) {
     return;
   }
 
-  const senderName = state.myColor === 'w' ? 'Furina (White)' : 'Challenger (Black)';
+  const senderName = state.myColor === 'w' ? 'White' : 'Black';
   const packet = { type: 'chat', sender: senderName, text: cleanText };
 
   if (state.currentMode === 'online') sendWebRTC(packet);
@@ -1091,7 +1091,7 @@ function bindEvents() {
       stopClock();
       clearGameSession();
       playSound('defeat');
-      triggerGameOverModal('You Have Resigned', 'You surrendered the duel.', FURINA_QUOTES.checkmateBlack[1], false);
+      triggerGameOverModal('You Resigned', 'You surrendered the match.', STATUS_MESSAGES.checkmateBlack[1], false);
     });
   });
 
@@ -1239,10 +1239,10 @@ function bindEvents() {
     state.showCoordinates = true;
     state.soundVolume = 0.8;
     state.musicVolume = 0.4;
-    state.soundStyle = 'opera';
+    state.soundStyle = 'wood';
     state.autoFlipEnabled = true;
     state.meteredApiKey = '';
-    setBoardTheme('fontaine', true);
+    setBoardTheme('slate', true);
     setAnimationSpeed('normal', true);
     applyPreferencesToUI();
     savePreferences();
@@ -1292,7 +1292,7 @@ function initApp() {
 
   initChess();
   bindEvents();
-  setFurinaQuote('welcome');
+  setStatusMessage('welcome');
   resetClocks();
   registerServiceWorker();
 

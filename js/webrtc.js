@@ -8,7 +8,7 @@ import { playSound } from './audio.js';
 import { resetClocks, stopClock } from './clock.js';
 import {
   showToast,
-  setFurinaQuote,
+  setStatusMessage,
   updateConnectionPill,
   switchSidebarTab,
   updateUI,
@@ -153,9 +153,9 @@ export function setupConnection(conn) {
     }
 
     playSound('victory');
-    setFurinaQuote('gameStart');
+    setStatusMessage('gameStart');
     showToast(
-      state.isHost ? 'Challenger connected! White moves first.' : 'Connected to host! White moves first.',
+      state.isHost ? 'Opponent connected! White moves first.' : 'Connected to host! White moves first.',
       'success'
     );
 
@@ -211,7 +211,7 @@ export function setupConnection(conn) {
     stopHeartbeat();
     updateConnectionPill('disconnected', 'Disconnected');
     playSound('defeat');
-    setFurinaQuote('disconnect');
+    setStatusMessage('disconnect');
     showToast('Opponent disconnected.', 'error');
     appendChatMessage('System', 'Opponent disconnected.', 'system');
     updateUI();
@@ -264,7 +264,7 @@ export async function initHost(regenerate = false) {
 
     generateQrToImage(shareUrl, state.dom.qrImage);
     updateConnectionPill('waiting', 'Ready for Opponent');
-    setFurinaQuote('welcome');
+    setStatusMessage('welcome');
 
     if (state.dom.hostStatusMsgText) {
       state.dom.hostStatusMsgText.textContent = 'Waiting for opponent to open link...';
@@ -326,14 +326,14 @@ export async function initJoiner(hostPeerId) {
     state.dom.autoJoinDiagnosticMsg.textContent = '';
   }
   if (state.dom.autoJoinStatusTitle) {
-    state.dom.autoJoinStatusTitle.textContent = 'Connecting to Host Stage...';
+    state.dom.autoJoinStatusTitle.textContent = 'Connecting to Host...';
   }
   if (state.dom.autoJoinSpinner) {
     state.dom.autoJoinSpinner.className = 'fa-solid fa-spinner fa-spin text-hydro-400';
   }
 
   updateConnectionPill('connecting', 'Connecting...');
-  showToast('Connecting to Host Stage...', 'info');
+  showToast('Connecting to Host...', 'info');
 
   state.connectionWatchdog = setTimeout(() => {
     if (!state.isConnected) {

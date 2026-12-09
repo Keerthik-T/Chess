@@ -1,9 +1,9 @@
-// ============================================================================
+﻿// ============================================================================
 // CONFIGURATION, CONSTANTS & PURE HELPERS
 // ============================================================================
 
-export const STORAGE_PREFS_KEY = 'furina_chess_prefs_v1';
-export const STORAGE_SESSION_KEY = 'furina_chess_session_v1';
+export const STORAGE_PREFS_KEY = 'peerchess_prefs_v1';
+export const STORAGE_SESSION_KEY = 'peerchess_session_v1';
 
 export const DEFAULT_STUN_SERVERS = [
   { urls: 'stun:stun.l.google.com:19302' },
@@ -15,55 +15,54 @@ export const DEFAULT_STUN_SERVERS = [
   { urls: 'stun:stun.services.mozilla.com' }
 ];
 
-export const FURINA_QUOTES = {
+export const STATUS_MESSAGES = {
   welcome: [
-    '"The curtains are drawn! Let us see what drama you can orchestrate upon the 64 squares."',
-    '"Step into the spotlight of the Opéra Épiclesse! Play with conviction, or suffer the verdict!"',
-    '"A duel of supreme intellect! The Court of Fontaine awaits your grand performance."'
+    'Share your invite link or choose an offline mode to start a match.',
+    'Peer-to-peer connection ready. Invite an opponent to play.'
   ],
   gameStart: [
-    '"Let the performance commence! Dual sovereigns clash upon the waters of Fontaine."',
-    '"The stage is bathed in light. Make your opening gambit memorable!"'
+    'Match started. White makes the opening move.',
+    'Board is set. Good luck to both players.'
   ],
   yourTurn: [
-    '"The spotlight falls upon you. Command the stage with elegance."',
-    '"Take your time, yet do not keep the audience waiting too long."'
+    'Your turn. Drag or tap a piece to move.',
+    'It is your move.'
   ],
   opponentTurn: [
-    '"Mademoiselle Crabaletta watches the opponent with intense scrutiny..."',
-    '"The opposing sovereign ponders their next manoeuvre in the shadows."'
+    'Opponent is thinking...',
+    'Waiting for opponent to move.'
   ],
   check: [
-    '"Order! Order in the Court! The King\'s sovereign position is gravely imperiled!"',
-    '"The verdict draws near! Will the monarch evade this judicial strike?"'
+    'Check â€” the king is under attack.',
+    'Check! Defend the king.'
   ],
   checkmateWhite: [
-    '"The curtains descend! White has rendered the definitive judgment! Magnificent!"',
-    '"Encore! Encore! A masterpiece of strategy concludes in triumphant checkmate!"'
+    'Checkmate. White wins the match.',
+    'Game over â€” decisive checkmate by White.'
   ],
   checkmateBlack: [
-    '"Astonishing! Black delivers the fateful coup de grâce upon the grand stage!"',
-    '"A dramatic inversion of fortune! Black seizes the final acclaim!"'
+    'Checkmate. Black wins the match.',
+    'Game over â€” decisive checkmate by Black.'
   ],
   timeOut: [
-    '"The sands of Fontaine have elapsed! The chronometer tolls for the fallen monarch!"',
-    '"Time itself renders the final judgment! A tragic fall of the flag!"'
+    'Time expired. Match decided on the clock.',
+    'Flag fall â€” out of time.'
   ],
   draw: [
-    '"An exquisite impasse! The scales of Fontaine balance in absolute harmony."',
-    '"Neither king yields! The court records an honorable, dramatic draw."'
+    'Match concluded in a draw.',
+    'Game drawn â€” balanced position.'
   ],
   disconnect: [
-    '"The mystical hydro resonance has fractured! The challenger vanished into thin air."',
-    '"A sudden departure from the stage! The performance hangs suspended."'
+    'Peer connection closed. Opponent disconnected.',
+    'Connection lost â€” waiting for opponent.'
   ]
 };
 
 export const BOARD_THEMES = {
-  fontaine: { light: '#ebecd0', dark: '#2c4d6f', name: 'Fontaine Slate' },
+  slate: { light: '#ebecd0', dark: '#2c4d6f', name: 'Slate Blue' },
   green: { light: '#ebecd0', dark: '#739552', name: 'Classic Green' },
-  obsidian: { light: '#e5e7eb', dark: '#374151', name: 'Obsidian Charcoal' },
-  ocean: { light: '#dbeafe', dark: '#1e3a8a', name: 'Royal Azure' }
+  obsidian: { light: '#e5e7eb', dark: '#374151', name: 'Obsidian' },
+  ocean: { light: '#dbeafe', dark: '#1e3a8a', name: 'Deep Navy' }
 };
 
 export function extractPeerId(input) {

@@ -1,30 +1,32 @@
 /* ==========================================================================
-   MINIMALIST CHESS.COM-STYLE THEME (FURINA ACCENTS)
-   Clean, Unboxed, High-Performance Stylesheet
+   PEERCHESS — MINIMALIST EDITORIAL CHESS THEME
+   Clean, Unboxed, High-Contrast Dark UI
    ========================================================================== */
 
 :root {
-  --bg-main: #0b0e14;
-  --bg-sidebar: #111620;
-  --bg-clock: #161d2b;
-  --border-subtle: rgba(255, 255, 255, 0.07);
+  --bg-main: #090b10;
+  --bg-sidebar: #10141d;
+  --bg-clock: #151b26;
+  --border-subtle: rgba(255, 255, 255, 0.06);
 
-  /* Chessboard Squares: Default Fontaine Hydro / Slate */
+  /* Chessboard Squares: Default Slate Blue */
   --square-light: #ebecd0;
   --square-dark: #2c4d6f;
 
-  --accent-hydro: #00d2ff;
+  --accent-primary: #38bdf8;
   --accent-gold: #f5d061;
 }
 
 body {
   background-color: var(--bg-main);
-  background-image: radial-gradient(circle at 50% 0%, rgba(0, 210, 255, 0.04) 0%, transparent 60%);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(56, 189, 248, 0.07) 0%, transparent 65%),
+    radial-gradient(ellipse 50% 40% at 85% 100%, rgba(16, 185, 129, 0.03) 0%, transparent 60%);
   background-attachment: fixed;
 }
 
 /* ==========================================================================
-   CHESSBOARD SQUARES & PIECE PHYSICS (PHYSICAL SLIDE ANIMATION)
+   CHESSBOARD SQUARES & PIECE PHYSICS
    ========================================================================== */
 
 #chessBoard {
@@ -37,22 +39,23 @@ body {
 #chessBoard .white-1e1d7 {
   background-color: var(--square-light) !important;
   color: #2b3948 !important;
+  transition: background-color 0.2s ease;
 }
 
 #chessBoard .black-3c85d {
   background-color: var(--square-dark) !important;
   color: #ebecd0 !important;
+  transition: background-color 0.2s ease;
 }
 
-/* Coordinates Styling (Chess.com corner style) */
+/* Coordinates Styling */
 #chessBoard .notation-322f9 {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 700;
-  opacity: 0.85;
+  opacity: 0.78;
 }
 
-/* Toggle Hide Coordinates */
 body.hide-coords #chessBoard .notation-322f9 {
   display: none !important;
 }
@@ -69,19 +72,16 @@ body.hide-coords #chessBoard .notation-322f9 {
 .piece-417db:active {
   cursor: grabbing;
   filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.65));
-  transform: scale(1.1);
+  transform: scale(1.08);
   z-index: 100 !important;
   transition: transform 0.06s ease;
 }
 
-/* Highlighting: Clean Chess.com / Lichess Style */
-
-/* 1. Selected Piece Square */
+/* Highlighting */
 .highlight-selected {
-  background-color: rgba(0, 210, 255, 0.35) !important;
+  background-color: rgba(56, 189, 248, 0.36) !important;
 }
 
-/* 2. Legal Destination Dot (Clean, minimal center circle) */
 .highlight-legal {
   position: relative;
 }
@@ -92,8 +92,8 @@ body.hide-coords #chessBoard .notation-322f9 {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 28%;
-  height: 28%;
+  width: 26%;
+  height: 26%;
   background: rgba(0, 0, 0, 0.22);
   border-radius: 50%;
   pointer-events: none;
@@ -104,15 +104,11 @@ body.hide-coords #chessBoard .notation-322f9 {
   background: rgba(255, 255, 255, 0.28);
 }
 
-/* Toggle Hide Legal Dots */
-body.hide-legal-dots .highlight-legal::after {
-  display: none !important;
-}
+body.hide-legal-dots .highlight-legal::after,
 body.hide-legal-dots .highlight-legal-capture::after {
   display: none !important;
 }
 
-/* 3. Legal Capture (Subtle perimeter ring) */
 .highlight-legal-capture {
   position: relative;
 }
@@ -125,7 +121,7 @@ body.hide-legal-dots .highlight-legal-capture::after {
   transform: translate(-50%, -50%);
   width: 86%;
   height: 86%;
-  border: 4px solid rgba(0, 0, 0, 0.24);
+  border: 3.5px solid rgba(0, 0, 0, 0.24);
   border-radius: 50%;
   pointer-events: none;
   z-index: 10;
@@ -135,66 +131,65 @@ body.hide-legal-dots .highlight-legal-capture::after {
   border-color: rgba(255, 255, 255, 0.32);
 }
 
-/* 4. Last Move Highlight (Soft golden-amber glow) */
 .highlight-last-move {
   background-color: rgba(245, 208, 97, 0.32) !important;
 }
 
-/* 5. King in Check (Soft crimson aura) */
 .highlight-check {
   background: radial-gradient(ellipse at center, rgba(239, 68, 68, 0.85) 0%, rgba(220, 38, 38, 0.4) 75%) !important;
 }
 
 /* ==========================================================================
-   CHESS.COM STYLE DIGITAL CLOCKS
+   DIGITAL CHESS CLOCKS (TABULAR NUMBERS)
    ========================================================================== */
 
 .chess-clock {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 4px 12px;
-  border-radius: 6px;
+  padding: 5px 14px;
+  border-radius: 8px;
   background-color: var(--bg-clock);
   border: 1px solid var(--border-subtle);
-  color: #94a3b8;
-  min-width: 74px;
+  color: #64748b;
+  min-width: 78px;
+  font-variant-numeric: tabular-nums;
   transition: all 0.15s ease;
 }
 
 .chess-clock.active-clock {
-  background-color: #1e293b;
-  border-color: var(--accent-hydro);
-  color: #f1f5f9;
-  box-shadow: 0 0 12px rgba(0, 210, 255, 0.25);
+  background-color: #182232;
+  border-color: rgba(56, 189, 248, 0.5);
+  color: #f8fafc;
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.15);
 }
 
 .chess-clock.low-time {
   background-color: #291c10;
-  border-color: #f59e0b;
+  border-color: rgba(245, 158, 11, 0.6);
   color: #fbbf24;
 }
 
 .chess-clock.critical-time {
   background-color: #311317;
-  border-color: #ef4444;
+  border-color: rgba(239, 68, 68, 0.7);
   color: #f87171;
   animation: pulse-clock 1s infinite alternate;
 }
 
 @keyframes pulse-clock {
   0% { transform: scale(1); }
-  100% { transform: scale(1.04); }
+  100% { transform: scale(1.03); }
 }
 
 /* ==========================================================================
-   MINIMALIST SIDEBAR TABS & BUTTONS
+   SIDEBAR TABS, BUTTONS & TOGGLES
    ========================================================================== */
 
 .sidebar-tab-btn {
   flex: 1;
-  padding: 6px 4px;
-  border-radius: 6px;
+  padding: 7px 4px;
+  border-radius: 7px;
   font-weight: 600;
   color: #64748b;
   background: transparent;
@@ -210,11 +205,11 @@ body.hide-legal-dots .highlight-legal-capture::after {
 }
 
 .sidebar-tab-btn.active {
-  color: #f1f5f9;
+  color: #f8fafc;
   background: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
-/* CRITICAL FIX: Ensure all tab contents display as vertical columns */
 .sidebar-tab-content {
   display: none;
   flex-direction: column;
@@ -225,126 +220,98 @@ body.hide-legal-dots .highlight-legal-capture::after {
   display: flex;
 }
 
-/* Mode Switcher Buttons */
 .mode-tab-btn {
-  padding: 6px 8px;
-  border-radius: 6px;
+  padding: 7px 8px;
+  border-radius: 8px;
   font-size: 11px;
   font-weight: 600;
   color: #94a3b8;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid transparent;
-  transition: all 0.12s ease;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  transition: all 0.15s ease;
   text-align: center;
 }
 
 .mode-tab-btn:hover {
-  background: rgba(255, 255, 255, 0.08);
-  color: #f1f5f9;
+  background: rgba(255, 255, 255, 0.07);
+  color: #f8fafc;
 }
 
 .mode-tab-btn.active {
-  background: rgba(0, 210, 255, 0.15);
-  border-color: rgba(0, 210, 255, 0.4);
-  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.12);
+  border-color: rgba(56, 189, 248, 0.4);
+  color: #7dd3fc;
 }
 
-/* Timer Preset Buttons */
 .timer-select-btn {
-  padding: 4px 6px;
-  border-radius: 6px;
-  font-size: 10px;
+  padding: 5px 6px;
+  border-radius: 7px;
+  font-size: 10.5px;
   font-weight: 600;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.04);
   color: #94a3b8;
-  transition: all 0.12s ease;
+  transition: all 0.15s ease;
 }
 
 .timer-select-btn:hover {
-  background: rgba(255, 255, 255, 0.08);
-  color: #f1f5f9;
+  background: rgba(255, 255, 255, 0.07);
+  color: #f8fafc;
 }
 
 .timer-select-btn.active {
-  background: rgba(245, 208, 97, 0.18);
-  border-color: rgba(245, 208, 97, 0.5);
-  color: #f5d061;
+  background: rgba(245, 208, 97, 0.14);
+  border-color: rgba(245, 208, 97, 0.45);
+  color: #fde68a;
 }
 
-/* Sound Theme Buttons */
-.sound-style-btn {
-  padding: 6px 4px;
-  border-radius: 6px;
-  font-size: 11px;
-  font-weight: 600;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid transparent;
-  color: #94a3b8;
-  transition: all 0.12s ease;
-  text-align: center;
-}
-
-.sound-style-btn:hover {
-  background: rgba(255, 255, 255, 0.08);
-  color: #f1f5f9;
-}
-
-.sound-style-btn.active {
-  background: rgba(0, 210, 255, 0.15);
-  border-color: rgba(0, 210, 255, 0.4);
-  color: #38bdf8;
-}
-
-/* Animation Speed Buttons */
+.sound-style-btn,
 .anim-speed-btn {
-  padding: 5px 4px;
-  border-radius: 6px;
-  font-size: 10px;
+  padding: 6px 4px;
+  border-radius: 7px;
+  font-size: 10.5px;
   font-weight: 600;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.04);
   color: #94a3b8;
-  transition: all 0.12s ease;
+  transition: all 0.15s ease;
   text-align: center;
 }
 
+.sound-style-btn:hover,
 .anim-speed-btn:hover {
-  background: rgba(255, 255, 255, 0.08);
-  color: #f1f5f9;
+  background: rgba(255, 255, 255, 0.07);
+  color: #f8fafc;
 }
 
+.sound-style-btn.active,
 .anim-speed-btn.active {
-  background: rgba(0, 210, 255, 0.15);
-  border-color: rgba(0, 210, 255, 0.4);
-  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.12);
+  border-color: rgba(56, 189, 248, 0.4);
+  color: #7dd3fc;
 }
 
-/* Board Theme Swatches */
 .board-theme-swatch {
   cursor: pointer;
   border-radius: 8px;
-  padding: 4px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(255, 255, 255, 0.03);
+  padding: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(255, 255, 255, 0.025);
   transition: all 0.15s ease;
 }
 
 .board-theme-swatch:hover {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.18);
 }
 
 .board-theme-swatch.active {
-  border-color: var(--accent-hydro);
-  background: rgba(0, 210, 255, 0.1);
-  box-shadow: 0 0 10px rgba(0, 210, 255, 0.25);
+  border-color: var(--accent-primary);
+  background: rgba(56, 189, 248, 0.08);
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.18);
 }
 
-/* ==========================================================================
-   MINIMALIST IOS / CHESS.COM TOGGLE SWITCH
-   ========================================================================== */
-
+/* Toggle Switch */
 .switch-toggle {
   position: relative;
   display: inline-block;
@@ -362,11 +329,8 @@ body.hide-legal-dots .highlight-legal-capture::after {
 .switch-slider {
   position: absolute;
   cursor: pointer;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: rgba(255, 255, 255, 0.15);
+  inset: 0;
+  background-color: rgba(255, 255, 255, 0.14);
   transition: 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   border-radius: 9999px;
 }
@@ -384,21 +348,21 @@ body.hide-legal-dots .highlight-legal-capture::after {
 }
 
 input:checked + .switch-slider {
-  background-color: var(--accent-hydro);
+  background-color: var(--accent-primary);
 }
 
 input:checked + .switch-slider:before {
   transform: translateX(16px);
-  background-color: #0b0e14;
+  background-color: #090b10;
 }
 
-/* Bottom Action Icon Buttons (Chess.com Flat Style) */
+/* Bottom Action Icon Buttons */
 .action-icon-btn {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 6px 10px;
-  border-radius: 6px;
+  gap: 5px;
+  padding: 6px 9px;
+  border-radius: 7px;
   color: #94a3b8;
   font-weight: 600;
   transition: all 0.12s ease;
@@ -406,43 +370,43 @@ input:checked + .switch-slider:before {
 
 .action-icon-btn:hover {
   background: rgba(255, 255, 255, 0.08);
-  color: #f1f5f9;
+  color: #f8fafc;
 }
 
-/* Theatrical Emote Buttons */
+/* Chat Quick Emotes */
 .chat-emote-btn {
   white-space: nowrap;
-  padding: 2px 7px;
+  padding: 3px 9px;
   border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.08);
   color: #94a3b8;
-  font-size: 10px;
+  font-size: 10.5px;
   transition: all 0.12s ease;
 }
 
 .chat-emote-btn:hover {
-  background: rgba(0, 210, 255, 0.15);
-  border-color: var(--accent-hydro);
-  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.14);
+  border-color: rgba(56, 189, 248, 0.45);
+  color: #7dd3fc;
 }
 
 /* Promotion Modal Pieces */
 .promotion-piece-btn {
-  padding: 6px 2px;
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.04);
+  padding: 8px 4px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  transition: all 0.12s ease;
+  transition: all 0.15s ease;
 }
 
 .promotion-piece-btn:hover {
-  background: rgba(0, 210, 255, 0.15);
-  border-color: var(--accent-hydro);
+  background: rgba(56, 189, 248, 0.12);
+  border-color: rgba(56, 189, 248, 0.5);
   transform: translateY(-2px);
 }
 
-/* Custom Minimal Scrollbar */
+/* Scrollbar */
 .custom-scrollbar::-webkit-scrollbar {
   width: 4px;
   height: 4px;
@@ -461,7 +425,6 @@ input:checked + .switch-slider:before {
   background: rgba(255, 255, 255, 0.25);
 }
 
-/* Keyframe animations */
 @keyframes scaleUp {
   from { opacity: 0; transform: scale(0.96); }
   to { opacity: 1; transform: scale(1); }
@@ -471,23 +434,23 @@ input:checked + .switch-slider:before {
   animation: scaleUp 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* Chat bubble styling */
+/* Chat Bubbles */
 .chat-bubble-self {
-  background: rgba(0, 210, 255, 0.12);
-  border: 1px solid rgba(0, 210, 255, 0.2);
-  border-radius: 8px 8px 2px 8px;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  border-radius: 10px 10px 2px 10px;
 }
 
 .chat-bubble-opponent {
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 8px 8px 8px 2px;
+  border-radius: 10px 10px 10px 2px;
 }
 
 /* Interactive Move History Cells */
 .move-cell-btn {
   cursor: pointer;
-  padding: 1px 4px;
+  padding: 1px 5px;
   border-radius: 4px;
   transition: background-color 0.12s ease, color 0.12s ease;
 }
@@ -497,7 +460,7 @@ input:checked + .switch-slider:before {
 }
 
 .move-cell-btn.active-ply {
-  background: rgba(0, 210, 255, 0.2);
-  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.2);
+  color: #7dd3fc;
   font-weight: 700;
 }

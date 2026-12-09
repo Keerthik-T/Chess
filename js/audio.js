@@ -1,5 +1,5 @@
 // ============================================================================
-// WEB AUDIO SYNTHESIZER & FONTAINE WALTZ ENGINE
+// WEB AUDIO SYNTHESIZER & AMBIENT CHESS SOUND ENGINE
 // ============================================================================
 
 import { state } from './state.js';
@@ -171,22 +171,22 @@ function playModernSound(ctx, master, type, now) {
 export function toggleBackgroundMusic(showToast) {
   state.isMusicPlaying = !state.isMusicPlaying;
   if (state.isMusicPlaying) {
-    startFontaineWaltz();
-    state.dom.bgMusicIcon.className = 'fa-solid fa-music text-hydro-400 animate-bounce';
-    state.dom.bgMusicLabel.textContent = 'Waltz On';
+    startAmbientMusic();
+    state.dom.bgMusicIcon.className = 'fa-solid fa-music text-hydro-400 animate-pulse';
+    state.dom.bgMusicLabel.textContent = 'Audio On';
     state.dom.modalMusicToggleBtn.textContent = 'Pause';
-    if (showToast) showToast('Fontaine Waltz playing 🎵', 'info');
+    if (showToast) showToast('Ambient audio playing', 'info');
   } else {
-    stopFontaineWaltz();
+    stopAmbientMusic();
     state.dom.bgMusicIcon.className = 'fa-solid fa-music text-slate-400';
-    state.dom.bgMusicLabel.textContent = 'Waltz Off';
+    state.dom.bgMusicLabel.textContent = 'Ambient';
     state.dom.modalMusicToggleBtn.textContent = 'Play';
-    if (showToast) showToast('Waltz paused.', 'info');
+    if (showToast) showToast('Ambient audio paused.', 'info');
   }
 }
 
-export function startFontaineWaltz() {
-  stopFontaineWaltz();
+export function startAmbientMusic() {
+  stopAmbientMusic();
   const ctx = getAudioContext();
   if (!ctx) return;
 
@@ -258,7 +258,7 @@ export function startFontaineWaltz() {
   }, 450);
 }
 
-export function stopFontaineWaltz() {
+export function stopAmbientMusic() {
   if (state.musicLoopInterval) {
     clearInterval(state.musicLoopInterval);
     state.musicLoopInterval = null;

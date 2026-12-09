@@ -2,7 +2,7 @@
 // UI RENDERING, MODALS, TOASTS & SETTINGS HELPERS
 // ============================================================================
 
-import { BOARD_THEMES, FURINA_QUOTES, escapeHTML } from './config.js';
+import { BOARD_THEMES, STATUS_MESSAGES, escapeHTML } from './config.js';
 import { state, savePreferences } from './state.js';
 import { playSound } from './audio.js';
 import { updateClockDisplay } from './clock.js';
@@ -44,11 +44,11 @@ export function showToast(message, type = 'info') {
   }, 3200);
 }
 
-export function setFurinaQuote(category) {
-  const quotes = FURINA_QUOTES[category] || FURINA_QUOTES.welcome;
-  const randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
-  if (state.dom.furinaQuoteText) {
-    state.dom.furinaQuoteText.textContent = randomQuote;
+export function setStatusMessage(category) {
+  const msgs = STATUS_MESSAGES[category] || STATUS_MESSAGES.welcome;
+  const msg = msgs[Math.floor(Math.random() * msgs.length)];
+  if (state.dom.statusQuoteText) {
+    state.dom.statusQuoteText.textContent = msg;
   }
 }
 
@@ -136,7 +136,7 @@ export function switchSidebarTab(targetTabId) {
 }
 
 export function setBoardTheme(themeKey, silent = false) {
-  const theme = BOARD_THEMES[themeKey] || BOARD_THEMES.fontaine;
+  const theme = BOARD_THEMES[themeKey] || BOARD_THEMES.slate;
   state.currentTheme = themeKey;
 
   document.documentElement.style.setProperty('--square-light', theme.light);
@@ -292,7 +292,7 @@ export function updateCapturedPieces() {
 
   const whiteAdvantage = whiteScore - blackScore;
   const blackAdvantage = blackScore - whiteScore;
-  const symbols = { p: '♟', n: '♞', b: '♝', r: '♜', q: '♛' };
+  const symbols = { p: 'â™Ÿ', n: 'â™ž', b: 'â™', r: 'â™œ', q: 'â™›' };
 
   const myCaptures = state.myColor === 'w' ? whiteCaptures : blackCaptures;
   const myAdvantage = state.myColor === 'w' ? whiteAdvantage : blackAdvantage;

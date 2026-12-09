@@ -48,7 +48,7 @@ export const state = {
 
   // Audio
   audioCtx: null,
-  soundStyle: 'opera',
+  soundStyle: 'wood',
   soundVolume: 0.8,
   musicVolume: 0.4,
   isMusicPlaying: false,
@@ -56,7 +56,7 @@ export const state = {
   musicMeasure: 0,
 
   // Visual Preferences & Custom TURN
-  currentTheme: 'fontaine',
+  currentTheme: 'slate',
   animSpeedDuration: 230,
   showLegalDots: true,
   showCoordinates: true,
@@ -151,7 +151,7 @@ export function cacheDom() {
 
     verdictStatusTitle: document.getElementById('verdictStatusTitle'),
     verdictStatusDesc: document.getElementById('verdictStatusDesc'),
-    furinaQuoteText: document.getElementById('furinaQuoteText'),
+    statusQuoteText: document.getElementById('statusQuoteText'),
     moveCountBadge: document.getElementById('moveCountBadge'),
 
     moveLogContainer: document.getElementById('moveLogContainer'),

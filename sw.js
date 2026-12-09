@@ -1,4 +1,4 @@
-const CACHE_NAME = 'furina-chess-v2';
+const CACHE_NAME = 'peerchess-v3';
 
 const CORE_ASSETS = [
   './',
