@@ -100,6 +100,20 @@ export function setupConnection(conn) {
   }
   state.connection = conn;
 
+  // Log ICE state to console and surface network-block failures early
+  const watchIce = setInterval(() => {
+    const pc = conn.peerConnection;
+    if (!pc) return;
+    clearInterval(watchIce);
+    pc.addEventListener('iceconnectionstatechange', () => {
+      console.log('ICE state:', pc.iceConnectionState);
+      if (pc.iceConnectionState === 'failed' && !state.isConnected) {
+        showToast('P2P route failed (network blocks direct link). Add a TURN key in Settings or tap Retry.', 'error');
+      }
+    });
+  }, 100);
+  setTimeout(() => clearInterval(watchIce), 10000);
+
   let hasOpened = false;
   let fallbackCheck = null;
 
